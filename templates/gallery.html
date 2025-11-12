@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerii | Facebook Postituste Generaator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="accent-bar"></div>
+            <h1 class="title">Postituste Galerii</h1>
+            <p class="subtitle">Kõik sinu genereeritud Facebook postitused</p>
+            <div class="branding">jaegel.ee</div>
+        </header>
+
+        <main class="main-content">
+            <div class="gallery-nav">
+                <a href="/" class="btn btn-secondary">
+                    ← Tagasi
+                </a>
+            </div>
+
+            {% if error %}
+            <div class="status-message error">
+                <p>❌ Viga: {{ error }}</p>
+            </div>
+            {% endif %}
+
+            {% if images %}
+            <div class="gallery-grid">
+                {% for image in images %}
+                <div class="gallery-item">
+                    <div class="gallery-image-wrapper">
+                        <img src="{{ image.url }}" alt="{{ image.filename }}" class="gallery-image">
+                    </div>
+                    <div class="gallery-info">
+                        <p class="gallery-filename">{{ image.filename }}</p>
+                        <p class="gallery-date">{{ image.created }}</p>
+                        <div class="gallery-actions">
+                            <a href="{{ image.url }}" target="_blank" class="btn btn-small">
+                                👁️ Vaata
+                            </a>
+                            <a href="/download/{{ image.filename }}" class="btn btn-small btn-accent">
+                                💾 Laadi alla
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h2>Postitusi pole veel genereeritud</h2>
+                <p>Mine tagasi avalehele ja genereeri oma esimene Facebook postitus!</p>
+                <a href="/" class="btn btn-primary">
+                    Alusta genereerimist
+                </a>
+            </div>
+            {% endif %}
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 jaegel.ee | Facebook Postituste Generaator</p>
+        </footer>
+    </div>
+</body>
+</html>

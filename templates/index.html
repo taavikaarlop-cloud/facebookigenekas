@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Postituste Generaator | jaegel.ee</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="accent-bar"></div>
+            <h1 class="title">Facebook Postituste Generaator</h1>
+            <p class="subtitle">Genereeri professionaalsed Facebook postitused veebilehe URL-ist</p>
+            <div class="branding">jaegel.ee</div>
+        </header>
+
+        <main class="main-content">
+            <div class="card input-section">
+                <h2 class="section-title">Sisesta veebilehe URL</h2>
+                <form id="generateForm" class="form">
+                    <div class="input-group">
+                        <input
+                            type="url"
+                            id="urlInput"
+                            class="url-input"
+                            placeholder="https://example.com/article"
+                            required
+                        >
+                        <button type="submit" class="btn btn-primary" id="generateBtn">
+                            <span class="btn-text">Genereeri</span>
+                            <span class="loader" style="display: none;"></span>
+                        </button>
+                    </div>
+                    <p class="helper-text">Sisesta artikli või postituse URL, millest soovid Facebook pilti luua</p>
+                </form>
+            </div>
+
+            <div id="statusMessage" class="status-message" style="display: none;"></div>
+
+            <div id="resultSection" class="card result-section" style="display: none;">
+                <h2 class="section-title">Genereeritud postitus</h2>
+
+                <div class="result-info">
+                    <div class="info-item">
+                        <span class="info-label">Pealkiri:</span>
+                        <span id="resultTitle" class="info-value"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Kirjeldus:</span>
+                        <span id="resultDescription" class="info-value"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Kuupäev:</span>
+                        <span id="resultDate" class="info-value"></span>
+                    </div>
+                </div>
+
+                <div class="image-preview">
+                    <img id="resultImage" src="" alt="Genereeritud postitus" class="preview-image">
+                </div>
+
+                <div class="action-buttons">
+                    <a id="downloadBtn" href="#" class="btn btn-accent" download>
+                        Laadi alla PNG
+                    </a>
+                    <button onclick="generateAnother()" class="btn btn-secondary">
+                        Genereeri uus
+                    </button>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h2 class="section-title">Funktsioonid</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3 class="feature-title">Professionaalne disain</h3>
+                        <p class="feature-text">jaegel.ee tumeda teema stiil</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3 class="feature-title">Optimeeritud</h3>
+                        <p class="feature-text">1200x630px Facebook standard</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3 class="feature-title">Automaatne</h3>
+                        <p class="feature-text">Ekstraktib sisu ja pildi</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💾</div>
+                        <h3 class="feature-title">Galerii</h3>
+                        <p class="feature-text">Vaata varem loodud postitusi</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-link">
+                <a href="/gallery" class="btn btn-secondary">
+                    📸 Vaata galeriid
+                </a>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 jaegel.ee | Facebook Postituste Generaator</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
